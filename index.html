@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Real-time weather dashboard with live forecasts" />
+    <title>Weather Pulse Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand" aria-label="Weather Pulse home">
+          <div class="brand-icon">
+            <i class="fa-solid fa-cloud-sun"></i>
+          </div>
+          <div>
+            <h1>Weather Pulse</h1>
+            <p>Live weather, beautifully delivered</p>
+          </div>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </header>
+
+      <main class="dashboard">
+        <section class="search-panel card">
+          <form id="search-form" class="search-form" novalidate>
+            <label class="sr-only" for="city-input">Search city</label>
+            <input
+              id="city-input"
+              class="search-input"
+              type="text"
+              name="city"
+              placeholder="Search city name"
+              autocomplete="off"
+              aria-label="Search city"
+            />
+            <button id="search-btn" class="search-btn" type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Search</span>
+            </button>
+          </form>
+
+          <div class="search-actions">
+            <button id="location-btn" class="ghost-btn" type="button">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Use my location</span>
+            </button>
+            <div id="recent-searches" class="recent-searches" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="weather-card" class="weather-card card" aria-live="polite">
+          <div class="card-top">
+            <div>
+              <p class="card-label">Current weather</p>
+              <p id="date-time" class="date-time">--</p>
+            </div>
+            <div id="status-message" class="status-message">Loading...</div>
+          </div>
+
+          <div class="main-weather">
+            <div class="weather-main-left">
+              <p id="city-name" class="city-name">--</p>
+              <p id="country-name" class="country-name">--</p>
+              <div class="temp-block">
+                <img id="weather-icon" class="weather-icon" src="" alt="" />
+                <div>
+                  <h2 id="temperature" class="temperature">--°C</h2>
+                  <p id="weather-description" class="weather-description">--</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="weather-main-right">
+              <p class="section-label">Feels like</p>
+              <p id="feels-like" class="big-value">--°C</p>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label">Humidity</span>
+              <span id="humidity" class="detail-value">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Wind</span>
+              <span id="wind-speed" class="detail-value">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Pressure</span>
+              <span id="pressure" class="detail-value">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Visibility</span>
+              <span id="visibility" class="detail-value">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Sunrise</span>
+              <span id="sunrise" class="detail-value">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Sunset</span>
+              <span id="sunset" class="detail-value">--</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Weather highlights">
+          <article class="stat-card card">
+            <div class="stat-icon"><i class="fa-solid fa-droplet"></i></div>
+            <p class="stat-title">Humidity</p>
+            <p id="humidity-card" class="stat-value">--</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-icon"><i class="fa-solid fa-wind"></i></div>
+            <p class="stat-title">Wind</p>
+            <p id="wind-card" class="stat-value">--</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <p class="stat-title">Pressure</p>
+            <p id="pressure-card" class="stat-value">--</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+            <p class="stat-title">Visibility</p>
+            <p id="visibility-card" class="stat-value">--</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-icon"><i class="fa-solid fa-cloud"></i></div>
+            <p class="stat-title">Clouds</p>
+            <p id="clouds-card" class="stat-value">--</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
